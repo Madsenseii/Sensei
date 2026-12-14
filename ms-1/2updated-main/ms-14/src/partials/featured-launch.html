@@ -2,23 +2,19 @@
 <section id="featured-launch">
   <div class="me-grain" aria-hidden="true"></div>
 
-  <div class="me-eclipse" id="me-eclipse" aria-hidden="true">
-    <svg viewBox="0 0 500 500">
-      <defs>
-        <radialGradient id="me-corona" cx="50%" cy="50%" r="50%">
-          <stop offset="58%" stop-color="#ffe9a8" stop-opacity="0"/>
-          <stop offset="68%" stop-color="#ffd978" stop-opacity=".95"/>
-          <stop offset="80%" stop-color="#6f8fe0" stop-opacity=".35"/>
-          <stop offset="100%" stop-color="#1b2a66" stop-opacity="0"/>
-        </radialGradient>
-      </defs>
-      <circle cx="250" cy="250" r="240" fill="url(#me-corona)" class="me-glow"/>
-      <circle cx="250" cy="250" r="168" fill="#04060f"/>
-      <circle cx="250" cy="250" r="168" fill="none" stroke="#f3d98b" stroke-width="1.2"/>
-      <circle cx="250" cy="250" r="196" fill="none" stroke="#c8a84b" stroke-width=".6" stroke-dasharray="2 9" class="me-orbit"/>
-      <circle cx="250" cy="250" r="226" fill="none" stroke="#c8a84b" stroke-width=".4" opacity=".5"/>
-      <circle cx="250" cy="82" r="5" fill="#ffe9a8" class="me-sat"/>
-    </svg>
+  <div class="me-full" aria-hidden="true">
+    <i style="background-image:url('images/me-bg-1.jpg')"></i>
+    <i style="background-image:url('images/me-bg-2.jpg')"></i>
+    <i style="background-image:url('images/me-bg-3.jpg')"></i>
+    <i style="background-image:url('images/me-bg-4.jpg')"></i>
+    <em class="me-shade"></em>
+    <em class="me-scan"></em>
+    <em class="me-bars t"></em><em class="me-bars b"></em>
+    <div class="me-rec"><b></b>REC · LIVE FROM TOKYO</div>
+  </div>
+    <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
+    <div class="me-rec"><b></b>REC · LIVE FROM TOKYO</div>
+    <div class="me-cap">MORTAL ENEMY · IN-GAME FOOTAGE</div>
   </div>
 
   <div class="me-vert" aria-hidden="true">光 は 闇 を 連 れ て く る</div>
@@ -54,20 +50,26 @@
 
   <div class="me-stamp" aria-hidden="true">新作</div>
 
-  <script>
-  (function(){
-    var sec=document.getElementById('featured-launch'),ec=document.getElementById('me-eclipse');
-    if(!sec)return;
-    if('IntersectionObserver' in window){
-      new IntersectionObserver(function(es,ob){
-        es.forEach(function(e){if(e.isIntersecting){sec.classList.add('in');ob.disconnect();}});
-      },{threshold:.25}).observe(sec);
-    }else{sec.classList.add('in');}
-    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-    sec.addEventListener('mousemove',function(e){
-      var r=sec.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-      ec.style.transform='translate('+(x*-26)+'px,'+(y*-20)+'px)';
-    });
-  })();
-  </script>
+<script>
+(function(){
+  var sec=document.getElementById('featured-launch');
+  if(!sec)return;
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es,ob){
+      es.forEach(function(e){if(e.isIntersecting){sec.classList.add('in');ob.disconnect();}});
+    },{threshold:.25}).observe(sec);
+  }else{sec.classList.add('in');}
+
+  var box=sec.querySelector('.me-full');
+  var slides=sec.querySelectorAll('.me-full i'),n=0;
+  if(!box||!slides.length)return;
+  box.classList.add('run');
+  slides[0].classList.add('on');
+  setInterval(function(){
+    slides[n].classList.remove('on');
+    n=(n+1)%slides.length;
+    slides[n].classList.add('on');
+  },7000);
+})();
+</script>
 </section>
