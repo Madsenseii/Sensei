@@ -85,3 +85,102 @@
     <p>For any privacy questions or data requests (including access, correction, deletion, or unsubscribe requests), please email us directly at <strong>madsenseistudiospvt.ltd.team@gmail.com</strong>.</p>
   </div>
 </div>
+<!-- ===== UPCOMING EVENT POPUP ===== -->
+<div id="ev-popup" class="evp" role="dialog" aria-modal="true" aria-labelledby="evp-title" aria-hidden="true">
+  <div class="evp-box">
+    <button class="evp-close" type="button" aria-label="Close popup">✕</button>
+
+    <div class="evp-art">
+      <img data-base="images/neac-poster" alt="NEAC Mania Guwahati 2026 poster">
+    </div>
+
+    <div class="evp-body">
+      <div class="evp-live"><i></i>BOOKINGS OPEN NOW</div>
+      <h3 id="evp-title">NEAC <span>MANIA</span></h3>
+      <p class="evp-sub">Northeast Anime Con · Guwahati 2026</p>
+      <p class="evp-text">Two days of cosplay, esports, workshops and startups. Dates announcing soon. Passes from ₹99.</p>
+      <div class="evp-actions">
+        <a class="evp-btn" href="https://neac-maniaguwahati.vercel.app/" target="_blank" rel="noopener noreferrer">Book tickets ↗</a>
+        <a class="evp-ghost" href="#events" data-evp-close>Event details</a>
+      </div>
+      <button class="evp-skip" type="button" data-evp-close>Maybe later</button>
+    </div>
+  </div>
+</div>
+
+<style>
+.evp{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.82);backdrop-filter:blur(4px)}
+.evp.open{display:flex;animation:evpIn .35s ease}
+@keyframes evpIn{from{opacity:0}to{opacity:1}}
+.evp,.evp *{cursor:auto!important}
+.evp a,.evp button{cursor:pointer!important}
+.evp-box{position:relative;display:grid;grid-template-columns:.85fr 1.15fr;width:min(860px,100%);max-height:92vh;overflow:auto;background:#0a0a0a;border:1px solid rgba(200,168,75,.5);box-shadow:0 30px 80px rgba(0,0,0,.7)}
+.evp-close{position:absolute;top:10px;right:10px;z-index:3;width:36px;height:36px;border:1px solid rgba(200,168,75,.5);background:rgba(5,5,5,.85);color:#c8a84b;font-size:16px}
+.evp-close:hover{background:#c8a84b;color:#050505}
+.evp-art{background:linear-gradient(160deg,#1a1408,#0a0a0a);display:flex;align-items:center;justify-content:center;min-height:200px}
+.evp-art img{width:100%;height:100%;object-fit:cover;display:block}
+.evp-body{padding:38px 32px;display:flex;flex-direction:column;justify-content:center}
+.evp-live{display:inline-flex;align-items:center;gap:10px;font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:.25em;color:#e62020;margin-bottom:14px}
+.evp-live i{width:8px;height:8px;border-radius:50%;background:#e62020;animation:evpPulse 1.4s infinite}
+@keyframes evpPulse{50%{opacity:.25}}
+.evp-body h3{font-family:'Bebas Neue',sans-serif;font-size:clamp(48px,8vw,84px);line-height:.9;margin:0 0 10px;color:#f2eee2;font-weight:400}
+.evp-body h3 span{color:transparent;-webkit-text-stroke:2px #c8a84b}
+.evp-sub{font-family:'Share Tech Mono',monospace;font-size:12px;letter-spacing:.14em;color:#c8a84b;margin:0 0 12px}
+.evp-text{font-family:'Rajdhani',sans-serif;font-size:18px;font-weight:300;color:rgba(232,228,216,.75);margin:0 0 22px}
+.evp-actions{display:flex;flex-wrap:wrap;gap:12px}
+.evp-btn,.evp-ghost{display:inline-block;padding:13px 22px;font-family:'Share Tech Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;transition:.25s}
+.evp-btn{background:#e62020;color:#fff;border:1px solid #e62020}
+.evp-btn:hover{background:#ff3a3a;box-shadow:0 0 22px rgba(230,32,32,.5)}
+.evp-ghost{border:1px solid rgba(200,168,75,.6);color:#c8a84b}
+.evp-ghost:hover{background:rgba(200,168,75,.1)}
+.evp-skip{align-self:flex-start;margin-top:18px;background:none;border:0;color:rgba(232,228,216,.5);font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:.12em;text-decoration:underline}
+.evp-skip:hover{color:#c8a84b}
+@media(max-width:700px){
+  .evp-box{grid-template-columns:1fr}
+  .evp-art{max-height:240px}
+  .evp-body{padding:26px 22px}
+}
+</style>
+
+<script>
+(function(){
+  var pop=document.getElementById('ev-popup');
+  if(!pop) return;
+
+  /* find the real file extension of the poster (jpg / jpeg / png / webp) */
+  var ex=['jpg','jpeg','png','webp'];
+  pop.querySelectorAll('img[data-base]').forEach(function(img){
+    var i=0;
+    function next(){ if(i>=ex.length){ img.remove(); return; } img.src=img.dataset.base+'.'+ex[i++]; }
+    img.onerror=next; next();
+  });
+
+  var lastFocus=null;
+  function openPop(){
+    lastFocus=document.activeElement;
+    pop.classList.add('open');
+    pop.setAttribute('aria-hidden','false');
+    var c=pop.querySelector('.evp-close'); if(c) c.focus();
+  }
+  function closePop(){
+    pop.classList.remove('open');
+    pop.setAttribute('aria-hidden','true');
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  pop.querySelector('.evp-close').addEventListener('click',closePop);
+  pop.querySelectorAll('[data-evp-close]').forEach(function(el){ el.addEventListener('click',closePop); });
+  pop.addEventListener('click',function(e){ if(e.target===pop) closePop(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && pop.classList.contains('open')) closePop(); });
+
+  /* show once per visit, after the intro loader has finished */
+  var shown=false;
+  try{ shown=sessionStorage.getItem('evPopupShown')==='1'; }catch(err){}
+  if(!shown){
+    setTimeout(function(){
+      openPop();
+      try{ sessionStorage.setItem('evPopupShown','1'); }catch(err){}
+    },4600);
+  }
+})();
+</script>

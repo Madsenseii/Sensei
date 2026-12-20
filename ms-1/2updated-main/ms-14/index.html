@@ -97,6 +97,105 @@
     <p>For any privacy questions or data requests (including access, correction, deletion, or unsubscribe requests), please email us directly at <strong>madsenseistudiospvt.ltd.team@gmail.com</strong>.</p>
   </div>
 </div>
+<!-- ===== UPCOMING EVENT POPUP ===== -->
+<div id="ev-popup" class="evp" role="dialog" aria-modal="true" aria-labelledby="evp-title" aria-hidden="true">
+  <div class="evp-box">
+    <button class="evp-close" type="button" aria-label="Close popup">✕</button>
+
+    <div class="evp-art">
+      <img data-base="images/neac-poster" alt="NEAC Mania Guwahati 2026 poster">
+    </div>
+
+    <div class="evp-body">
+      <div class="evp-live"><i></i>BOOKINGS OPEN NOW</div>
+      <h3 id="evp-title">NEAC <span>MANIA</span></h3>
+      <p class="evp-sub">Northeast Anime Con · Guwahati 2026</p>
+      <p class="evp-text">Two days of cosplay, esports, workshops and startups. Dates announcing soon. Passes from ₹99.</p>
+      <div class="evp-actions">
+        <a class="evp-btn" href="https://neac-maniaguwahati.vercel.app/" target="_blank" rel="noopener noreferrer">Book tickets ↗</a>
+        <a class="evp-ghost" href="#events" data-evp-close>Event details</a>
+      </div>
+      <button class="evp-skip" type="button" data-evp-close>Maybe later</button>
+    </div>
+  </div>
+</div>
+
+<style>
+.evp{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.82);backdrop-filter:blur(4px)}
+.evp.open{display:flex;animation:evpIn .35s ease}
+@keyframes evpIn{from{opacity:0}to{opacity:1}}
+.evp,.evp *{cursor:auto!important}
+.evp a,.evp button{cursor:pointer!important}
+.evp-box{position:relative;display:grid;grid-template-columns:.85fr 1.15fr;width:min(860px,100%);max-height:92vh;overflow:auto;background:#0a0a0a;border:1px solid rgba(200,168,75,.5);box-shadow:0 30px 80px rgba(0,0,0,.7)}
+.evp-close{position:absolute;top:10px;right:10px;z-index:3;width:36px;height:36px;border:1px solid rgba(200,168,75,.5);background:rgba(5,5,5,.85);color:#c8a84b;font-size:16px}
+.evp-close:hover{background:#c8a84b;color:#050505}
+.evp-art{background:linear-gradient(160deg,#1a1408,#0a0a0a);display:flex;align-items:center;justify-content:center;min-height:200px}
+.evp-art img{width:100%;height:100%;object-fit:cover;display:block}
+.evp-body{padding:38px 32px;display:flex;flex-direction:column;justify-content:center}
+.evp-live{display:inline-flex;align-items:center;gap:10px;font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:.25em;color:#e62020;margin-bottom:14px}
+.evp-live i{width:8px;height:8px;border-radius:50%;background:#e62020;animation:evpPulse 1.4s infinite}
+@keyframes evpPulse{50%{opacity:.25}}
+.evp-body h3{font-family:'Bebas Neue',sans-serif;font-size:clamp(48px,8vw,84px);line-height:.9;margin:0 0 10px;color:#f2eee2;font-weight:400}
+.evp-body h3 span{color:transparent;-webkit-text-stroke:2px #c8a84b}
+.evp-sub{font-family:'Share Tech Mono',monospace;font-size:12px;letter-spacing:.14em;color:#c8a84b;margin:0 0 12px}
+.evp-text{font-family:'Rajdhani',sans-serif;font-size:18px;font-weight:300;color:rgba(232,228,216,.75);margin:0 0 22px}
+.evp-actions{display:flex;flex-wrap:wrap;gap:12px}
+.evp-btn,.evp-ghost{display:inline-block;padding:13px 22px;font-family:'Share Tech Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;transition:.25s}
+.evp-btn{background:#e62020;color:#fff;border:1px solid #e62020}
+.evp-btn:hover{background:#ff3a3a;box-shadow:0 0 22px rgba(230,32,32,.5)}
+.evp-ghost{border:1px solid rgba(200,168,75,.6);color:#c8a84b}
+.evp-ghost:hover{background:rgba(200,168,75,.1)}
+.evp-skip{align-self:flex-start;margin-top:18px;background:none;border:0;color:rgba(232,228,216,.5);font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:.12em;text-decoration:underline}
+.evp-skip:hover{color:#c8a84b}
+@media(max-width:700px){
+  .evp-box{grid-template-columns:1fr}
+  .evp-art{max-height:240px}
+  .evp-body{padding:26px 22px}
+}
+</style>
+
+<script>
+(function(){
+  var pop=document.getElementById('ev-popup');
+  if(!pop) return;
+
+  /* find the real file extension of the poster (jpg / jpeg / png / webp) */
+  var ex=['jpg','jpeg','png','webp'];
+  pop.querySelectorAll('img[data-base]').forEach(function(img){
+    var i=0;
+    function next(){ if(i>=ex.length){ img.remove(); return; } img.src=img.dataset.base+'.'+ex[i++]; }
+    img.onerror=next; next();
+  });
+
+  var lastFocus=null;
+  function openPop(){
+    lastFocus=document.activeElement;
+    pop.classList.add('open');
+    pop.setAttribute('aria-hidden','false');
+    var c=pop.querySelector('.evp-close'); if(c) c.focus();
+  }
+  function closePop(){
+    pop.classList.remove('open');
+    pop.setAttribute('aria-hidden','true');
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  pop.querySelector('.evp-close').addEventListener('click',closePop);
+  pop.querySelectorAll('[data-evp-close]').forEach(function(el){ el.addEventListener('click',closePop); });
+  pop.addEventListener('click',function(e){ if(e.target===pop) closePop(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && pop.classList.contains('open')) closePop(); });
+
+  /* show once per visit, after the intro loader has finished */
+  var shown=false;
+  try{ shown=sessionStorage.getItem('evPopupShown')==='1'; }catch(err){}
+  if(!shown){
+    setTimeout(function(){
+      openPop();
+      try{ sessionStorage.setItem('evPopupShown','1'); }catch(err){}
+    },4600);
+  }
+})();
+</script>
 
 <div id="cursor"></div>
 <div id="cursor-trail"></div>
@@ -119,25 +218,23 @@
     <span class="scholar-m"><span class="scholar-hat">🎓</span>M</span>AD SENSEI STUDIOS
   </a>
   <ul class="nav-links" id="nav-links">
-  <li><a href="#about">Studio</a></li>
-  <li><a href="#verticals">Work</a></li>
-  <li><a href="#omniverse">Universe</a></li>
-  <li><a href="#team">People</a></li>
-  <li><a href="#faq">Opportunities</a></li>
-  <li>
-    <a href="https://mortalenemy.vercel.app" target="_blank" rel="noopener noreferrer" class="nav-play"><span class="nav-play-ic">▶</span>PLAY</a>
-    <a href="https://pitch-sensei.vercel.app/" target="_blank" rel="noopener noreferrer" class="nav-tv">
-      <span class="nav-tv-dot"></span>PITCH YOUR IP ↗
-    </a>
-  </li>
-  <!-- <li><a href="#featured-launch">Play</a></li> -->
-  <li><a href="#contact" class="btn-gold" style="padding:10px 20px">Contact</a></li>
-</ul>
+    <li><a href="#about">Studio</a></li>
+    <li><a href="#verticals">Work</a></li>
+    <li><a href="#omniverse">Universe</a></li>
+    <li><a href="#team">People</a></li>
+    <li><a href="#faq">Opportunities</a></li>
+    <li>
+      <li><a href="#events">Events</a></li>
+      <a href="https://pitch-sensei.vercel.app/" target="_blank" rel="noopener noreferrer" class="nav-tv">
+        <span class="nav-tv-dot"></span>PITCH YOUR IP ↗
+      </a>
+    </li>
+    <li><a href="#contact" class="btn-gold" style="padding:10px 20px">Contact</a></li>
+  </ul>
   <button class="nav-burger" id="nav-burger" aria-label="Toggle menu" onclick="document.getElementById('nav-links').classList.toggle('open');this.classList.toggle('open')">
     <span></span><span></span><span></span>
   </button>
 </nav>
-
 <!-- HERO -->
 <section id="hero">
   <div class="hero-collage-bg"></div>
@@ -562,40 +659,236 @@
   </div>
 </section>
 
-<!-- GALLERY -->
-<section id="events">
-  <div class="ev-bg-word">祭</div>
-  <div class="ev-header reveal">
-    <div class="section-tag">— Gallery —</div>
-    <h2 class="section-title-main">Frames From<br><span class="outline">The Realm.</span></h2>
-    <p class="ev-lead">Every event we host becomes a memory worth keeping. From NEAC 2026 in Kolkata, with its cosplay, eSports, live dubbing, kendo, chess and motorsport showcases, here are the moments that built the community.</p>
+﻿<!-- NEAC MANIA · GUWAHATI 2026 (image-led) -->
+<section id="events" class="nx">
+
+  <!-- HERO -->
+  <div class="nx-hero">
+    <div class="nx-hero-bg" style="background-image:url('images/guwahati-banner.svg')" aria-hidden="true"></div>
+    <div class="nx-wrap nx-hero-grid">
+      <div class="nx-hero-text reveal">
+        <div class="nx-live"><i></i>BOOKINGS OPEN NOW</div>
+        <h2 class="nx-title">NEAC<br><span>MANIA</span></h2>
+        <p class="nx-sub">Northeast Anime Con · Metro Tour · Guwahati 2026</p>
+        <p class="nx-lead">Two days of cosplay, esports, workshops and startups. The gateway to the Northeast gets its own anime con, on the banks of the Brahmaputra.</p>
+        <ul class="nx-facts">
+          <li><small>Dates</small><b>Announcing soon</b></li>
+          <li><small>Venue</small><b>Guwahati, Assam (TBA)</b></li>
+          <li><small>Passes from</small><b>₹99</b></li>
+          <li><small>Format</small><b>2 days · 12 experiences</b></li>
+        </ul>
+        <div class="nx-cta">
+          <a class="nx-btn" href="https://neac-maniaguwahati.vercel.app/" target="_blank" rel="noopener noreferrer">Book tickets from ₹99 ↗</a>
+          <a class="nx-ghost" href="https://neac-maniaguwahati.vercel.app/" target="_blank" rel="noopener noreferrer">Schedule &amp; details</a>
+        </div>
+      </div>
+
+      <div class="nx-posters reveal" aria-hidden="true">
+        <div class="nx-poster p1"><img data-base="images/neac-poster" alt="" ></div>
+        <div class="nx-poster p2"><img data-base="images/neac-logo-card" alt="" ></div>
+        <div class="nx-poster p3"><img data-base="images/prize-pool" alt="" ></div>
+        <span class="nx-kanji">祭</span>
+      </div>
+    </div>
   </div>
 
-  <div class="ev-sub reveal">
-    <div class="section-tag">— Event Highlights —</div>
-    <h3>Events Hosted</h3>
-  </div>
-  <div class="ev-masonry">
-    <div class="ev-shot reveal"><img src="images/neac-logo-card.jpg" alt="NEAC 2026 logo card" loading="lazy" onerror="this.closest('.ev-shot').style.display='none'"><span class="cap">Northeast Anime Con</span></div>
-    <div class="ev-shot reveal"><img src="images/events-lineup.jpg" alt="NEAC 2026 events lineup" loading="lazy" onerror="this.closest('.ev-shot').style.display='none'"><span class="cap">Events lineup</span></div>
-    <div class="ev-shot reveal"><img src="images/competitions.jpg" alt="NEAC 2026 competitions" loading="lazy" onerror="this.closest('.ev-shot').style.display='none'"><span class="cap">Competitions</span></div>
-    <div class="ev-shot reveal"><img src="images/rb20-motorsport.jpg" alt="RB20 motorsport showcase artwork" loading="lazy" onerror="this.closest('.ev-shot').style.display='none'"><span class="cap">Motorsport showcase · RB20</span></div>
-    <div class="ev-shot reveal"><img src="images/events-title.jpg" alt="NEAC 2026 events title card" loading="lazy" onerror="this.closest('.ev-shot').style.display='none'"><span class="cap">Events</span></div>
-    <div class="ev-shot reveal"><img src="images/prize-pool.jpg" alt="NEAC 2026 prize pool title card" loading="lazy" onerror="this.closest('.ev-shot').style.display='none'"><span class="cap">Prize pool &amp; prizes</span></div>
+  <!-- GUWAHATI BANNER -->
+  <div class="nx-wrap nx-block reveal">
+    <div class="nx-banner">
+      <img src="images/guwahati-banner.svg" alt="Guwahati skyline and the Brahmaputra" onerror="this.remove()">
+      <div class="nx-banner-text">
+        <h3>GUWAHATI <span lang="as">গুৱাহাটী</span></h3>
+        <p>Fans, artists, gamers and founders from across the region under one roof.</p>
+      </div>
+    </div>
   </div>
 
-  <div class="ev-sub reveal">
-    <div class="section-tag">— Powered NEAC 2026 —</div>
-    <h3>Our partners</h3>
+  <!-- TWELVE EXPERIENCES -->
+  <div class="nx-wrap nx-block reveal">
+    <div class="section-tag">— Twelve ways to spend two days —</div>
+    <ul class="mp-grid">
+      <li class="mp-item" style="--ac:#e0b341"><article class="mp">
+        <div class="mp-rays" aria-hidden="true"></div>
+        <span class="mp-no" aria-hidden="true">01</span>
+        <span class="mp-sfx" aria-hidden="true">ワーッ</span>
+        <span class="mp-k" aria-hidden="true">声優</span>
+        <div class="mp-cap"><b>Voice Acting Workshop</b><span>Record your own anime line</span></div>
+      </article></li>
+      <li class="mp-item" style="--ac:#ff7a59"><article class="mp">
+        <div class="mp-rays" aria-hidden="true"></div>
+        <span class="mp-no" aria-hidden="true">02</span>
+        <span class="mp-sfx" aria-hidden="true">パラパラ</span>
+        <span class="mp-k" aria-hidden="true">映像</span>
+        <div class="mp-cap"><b>Animation Workshop</b><span>From sketch to moving frames</span></div>
+      </article></li>
+      <li class="mp-item" style="--ac:#3fb6ee"><article class="mp">
+        <div class="mp-rays" aria-hidden="true"></div>
+        <span class="mp-no" aria-hidden="true">03</span>
+        <span class="mp-sfx" aria-hidden="true">ピッ</span>
+        <span class="mp-k" aria-hidden="true">技術</span>
+        <div class="mp-cap"><b>Tech Workshop</b><span>AI, game dev, creator tools</span></div>
+      </article></li>
+      <li class="mp-item" style="--ac:#9a7bff"><article class="mp">
+        <div class="mp-rays" aria-hidden="true"></div>
+        <span class="mp-no" aria-hidden="true">04</span>
+        <span class="mp-sfx" aria-hidden="true">カタカタ</span>
+        <span class="mp-k" aria-hidden="true">開発</span>
+        <div class="mp-cap"><b>Hackathon</b><span>Build fast, demo on stage</span></div>
+      </article></li>
+      <li class="mp-item" style="--ac:#3fcf6a"><article class="mp">
+        <div class="mp-rays" aria-hidden="true"></div>
+        <span class="mp-no" aria-hidden="true">05</span>
+        <span class="mp-sfx" aria-hidden="true">ドン</span>
+        <span class="mp-k" aria-hidden="true">投資</span>
+        <div class="mp-cap"><b>Startup Investor Pitch</b><span>Northeast founders, live panel</span></div>
+      </article></li>
+      <li class="mp-item" style="--ac:#e62020"><article class="mp">
+        <div class="mp-rays" aria-hidden="true"></div>
+        <span class="mp-no" aria-hidden="true">06</span>
+        <span class="mp-sfx" aria-hidden="true">ゴゴゴ</span>
+        <span class="mp-k" aria-hidden="true">日印</span>
+        <div class="mp-cap"><b>Indo-Japan Industry Session</b><span>Studios, games, tech, careers</span></div>
+      </article></li>
+      <li class="mp-item" style="--ac:#ff5fa8"><article class="mp">
+        <div class="mp-rays" aria-hidden="true"></div>
+        <span class="mp-no" aria-hidden="true">07</span>
+        <span class="mp-sfx" aria-hidden="true">キラン</span>
+        <span class="mp-k" aria-hidden="true">変身</span>
+        <div class="mp-cap"><b>Cosplay Competition</b><span>Own the ramp</span></div>
+      </article></li>
+      <li class="mp-item" style="--ac:#b8b2a0"><article class="mp">
+        <div class="mp-rays" aria-hidden="true"></div>
+        <span class="mp-no" aria-hidden="true">08</span>
+        <span class="mp-sfx" aria-hidden="true">カチッ</span>
+        <span class="mp-k" aria-hidden="true">対局</span>
+        <div class="mp-cap"><b>Chess Competition</b><span>Supported by Chess.com</span></div>
+      </article></li>
+      <li class="mp-item" style="--ac:#ff8a2a"><article class="mp">
+        <div class="mp-rays" aria-hidden="true"></div>
+        <span class="mp-no" aria-hidden="true">09</span>
+        <span class="mp-sfx" aria-hidden="true">ボッ</span>
+        <span class="mp-k" aria-hidden="true">炎</span>
+        <div class="mp-cap"><b>Free Fire</b><span>Squads of four · 36 squads</span></div>
+      </article></li>
+      <li class="mp-item" style="--ac:#d9b92e"><article class="mp">
+        <div class="mp-rays" aria-hidden="true"></div>
+        <span class="mp-no" aria-hidden="true">10</span>
+        <span class="mp-sfx" aria-hidden="true">ダダダ</span>
+        <span class="mp-k" aria-hidden="true">戦場</span>
+        <div class="mp-cap"><b>BGMI</b><span>Squads of four · 36 squads</span></div>
+      </article></li>
+      <li class="mp-item" style="--ac:#4a8dff"><article class="mp">
+        <div class="mp-rays" aria-hidden="true"></div>
+        <span class="mp-no" aria-hidden="true">11</span>
+        <span class="mp-sfx" aria-hidden="true">ズバッ</span>
+        <span class="mp-k" aria-hidden="true">伝説</span>
+        <div class="mp-cap"><b>Mobile Legends</b><span>Five against five · 16 squads</span></div>
+      </article></li>
+      <li class="mp-item" style="--ac:#55c24a"><article class="mp">
+        <div class="mp-rays" aria-hidden="true"></div>
+        <span class="mp-no" aria-hidden="true">12</span>
+        <span class="mp-sfx" aria-hidden="true">バン</span>
+        <span class="mp-k" aria-hidden="true">対戦</span>
+        <div class="mp-cap"><b>Minecraft PvP</b><span>Solo knockout ladder · 50 players</span></div>
+      </article></li>
+    </ul>
   </div>
-  <div class="ev-logos">
-    <div class="ev-logo reveal"><span class="ev-logo-box" style="background:#fefefe"><img src="images/logo-arthashakti.jpg" alt="Arthashakti logo" loading="lazy" onerror="this.closest('.ev-logo').style.display='none'"></span><span class="cap">Networking Partner · Arthashakti</span></div>
-    <div class="ev-logo reveal"><span class="ev-logo-box" style="background:#ffffff"><img src="images/logo-asifa-india.jpg" alt="ASIFA India logo" loading="lazy" onerror="this.closest('.ev-logo').style.display='none'"></span><span class="cap">Community Partner · ASIFA India</span></div>
-    <div class="ev-logo reveal"><span class="ev-logo-box" style="background:#000000"><img src="images/logo-hortizi.jpg" alt="Hortizi logo" loading="lazy" onerror="this.closest('.ev-logo').style.display='none'"></span><span class="cap">Ticketing Partner · Hortizi</span></div>
-    <div class="ev-logo reveal"><span class="ev-logo-box" style="background:#000000"><img src="images/logo-rgx.jpg" alt="RGX logo" loading="lazy" onerror="this.closest('.ev-logo').style.display='none'"></span><span class="cap">Partner · RGX</span></div>
-    <div class="ev-logo reveal"><span class="ev-logo-box" style="background:#181415"><img src="images/logo-too-yumm.jpg" alt="Too Yumm logo" loading="lazy" onerror="this.closest('.ev-logo').style.display='none'"></span><span class="cap">Partner · Too Yumm</span></div>
-    <div class="ev-logo reveal"><span class="ev-logo-box" style="background:#ffffff"><img src="images/logo-vaibhavi-studios.jpg" alt="Vaibhavi Studios logo" loading="lazy" onerror="this.closest('.ev-logo').style.display='none'"></span><span class="cap">Partner · Vaibhavi Studios</span></div>
+
+  <!-- SPONSORS -->
+  <div class="nx-wrap nx-block reveal">
+    <div class="section-tag">— With us in Guwahati —</div>
+    <ul class="nx-sponsors">
+      <li><div class="nx-logo"><img data-base="images/sponsor-knox" data-text="1" alt="Knox"></div><small>Entertainment partner</small></li>
+      <li><div class="nx-logo"><img data-base="images/sponsor-devils-burger" data-text="1" alt="Devil's Burger India"></div><small>Supporting partner</small></li>
+      <li><div class="nx-logo dark"><img data-base="images/sponsor-chess-com" data-text="1" alt="Chess.com"></div><small>Event supported by</small></li>
+    </ul>
   </div>
+
+  <!-- TICKETS -->
+  <div class="nx-wrap nx-block reveal">
+    <div class="section-tag">— Tickets —</div>
+    <ul class="nx-tix">
+      <li><span>Entry Pass</span><b>₹99</b></li>
+      <li><span>Couple / Duo Entry</span><b>₹179</b></li>
+      <li><span>Squad Entry Pack (up to 4)</span><b>₹349</b></li>
+      <li><span>Ultimate Mania Pass · Entry + Cosplay + Voice Acting</span><b>₹599</b></li>
+      <li><span>Esports squads (BGMI, Free Fire)</span><b>₹799</b></li>
+      <li><span>Mobile Legends squad</span><b>₹999</b></li>
+    </ul>
+    <a class="nx-btn" href="https://neac-maniaguwahati.vercel.app/" target="_blank" rel="noopener noreferrer">See all tickets &amp; book ↗</a>
+    <p class="nx-note">Workshops, cosplay, hackathon, chess and combos on the official page · Secure payment via Razorpay · Programme subject to final confirmation</p>
+  </div>
+
+
+  <script>
+  (function(){
+    var ex=['jpg','jpeg','png','webp'];
+    document.querySelectorAll('#events img[data-base]').forEach(function(img){
+      var i=0;
+      function next(){ if(i>=ex.length){ if(img.dataset.text){ img.replaceWith(document.createTextNode(img.alt)); } else { img.remove(); } return; } img.src=img.dataset.base+'.'+ex[i++]; }
+      img.onerror=next; next();
+    });
+  })();
+  </script>
+  <script>
+(function(){
+  if(!('speechSynthesis' in window)) return;
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  // Japanese section names, written in kana so they are pronounced correctly
+  var WORDS=[
+    'せいゆう',   // 声優  voice actor
+    'えいぞう',   // 映像  moving images
+    'ぎじゅつ',   // 技術  technology
+    'かいはつ',   // 開発  development
+    'とうし',     // 投資  investment
+    'にちいん',   // 日印  Japan and India
+    'へんしん',   // 変身  transformation
+    'たいきょく', // 対局  a board game match
+    'ほのお',     // 炎    flame
+    'せんじょう', // 戦場  battlefield
+    'でんせつ',   // 伝説  legend
+    'たいせん'    // 対戦  head-to-head battle
+  ];
+
+  var synth=window.speechSynthesis, voice=null, unlocked=false, lastAt=0;
+
+  function pickVoice(){
+    var v=synth.getVoices().filter(function(x){ return /^ja/i.test(x.lang); });
+    // prefer a female or natural-sounding voice if the device has one
+    voice=v.filter(function(x){ return /(haruka|ayumi|nanami|kyoko|google)/i.test(x.name); })[0]||v[0]||null;
+  }
+  pickVoice();
+  if(synth.onvoiceschanged!==undefined) synth.onvoiceschanged=pickVoice;
+
+  // browsers only allow sound after the visitor has clicked or tapped once
+  ['pointerdown','keydown','touchstart'].forEach(function(ev){
+    window.addEventListener(ev,function(){ unlocked=true; },{once:true,passive:true});
+  });
+
+  function whisper(i){
+    if(!unlocked||!voice||!WORDS[i]) return;
+    var now=Date.now(); if(now-lastAt<700) return; lastAt=now;
+    synth.cancel();
+    // three repeats, each quieter: a fading echo
+    [0.38,0.17,0.07].forEach(function(vol,k){
+      var u=new SpeechSynthesisUtterance(WORDS[i]);
+      u.voice=voice; u.lang='ja-JP';
+      u.volume=vol;        // quieter every time
+      u.rate=0.72-k*0.06;  // slower every time
+      u.pitch=0.55-k*0.05; // lower, hushed
+      synth.speak(u);
+    });
+  }
+  function hush(){ synth.cancel(); }
+
+  document.querySelectorAll('#events .mp-item').forEach(function(el,i){
+    el.addEventListener('mouseenter',function(){ whisper(i); });
+    el.addEventListener('mouseleave',hush);
+    el.addEventListener('click',function(){ whisper(i); });
+  });
+})();
+</script>
 </section>
 <!-- OMNIVERSE -->
 <section id="omniverse" class="omni-locked">
